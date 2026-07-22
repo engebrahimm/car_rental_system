@@ -53,18 +53,18 @@ require dirname(__DIR__).'/includes/site_header.php';
         <aside class="customer-form-aside"><span class="aside-avatar"><?=e($initials)?></span><div><h2><?=e(trim($data['first_name'].' '.$data['last_name']))?></h2><p><?=e($data['email'])?></p></div><ul><li>✓ <?=$rtl?'تستخدم بياناتك في تعبئة الحجز تلقائيًا.':'Used to prefill bookings.'?></li><li>✓ <?=$rtl?'لن يظهر بريدك للعملاء الآخرين.':'Your email stays private.'?></li><li>✓ <?=$rtl?'يمكن تحديث رقم الطوارئ في أي وقت.':'Emergency contact can be changed.'?></li></ul></aside>
         <form class="customer-form-body" method="post"><input type="hidden" name="csrf_token" value="<?=e($_SESSION['public_csrf'])?>"><div class="customer-form-grid">
             <h2 class="customer-form-section-title is-full"><?=$rtl?'المعلومات الأساسية':'Basic information'?></h2>
-            <div class="customer-field"><label><?=$rtl?'الاسم الأول':'First name'?></label><input class="form-control" name="first_name" value="<?=e($data['first_name'])?>" required></div>
-            <div class="customer-field"><label><?=$rtl?'اسم العائلة':'Last name'?></label><input class="form-control" name="last_name" value="<?=e($data['last_name'])?>" required></div>
-            <div class="customer-field"><label><?=$rtl?'البريد الإلكتروني':'Email'?></label><input class="form-control" value="<?=e($data['email'])?>" disabled></div>
-            <div class="customer-field"><label><?=$rtl?'رقم الهاتف':'Phone'?></label><input class="form-control" name="phone" value="<?=e($data['phone']??'')?>" autocomplete="tel"></div>
+            <div class="customer-field is-quarter"><label><?=$rtl?'الاسم الأول':'First name'?></label><input class="form-control" name="first_name" value="<?=e($data['first_name'])?>" required></div>
+            <div class="customer-field is-quarter"><label><?=$rtl?'اسم العائلة':'Last name'?></label><input class="form-control" name="last_name" value="<?=e($data['last_name'])?>" required></div>
+            <div class="customer-field is-quarter"><label><?=$rtl?'البريد الإلكتروني':'Email'?></label><input class="form-control" value="<?=e($data['email'])?>" disabled></div>
+            <div class="customer-field is-quarter"><label><?=$rtl?'رقم الهاتف':'Phone'?></label><input class="form-control" name="phone" value="<?=e($data['phone']??'')?>" autocomplete="tel"></div>
             <div class="customer-field is-third"><label><?=$rtl?'تاريخ الميلاد':'Birth date'?></label><input class="form-control" type="date" name="date_of_birth" value="<?=e($data['date_of_birth']??'')?>"></div>
             <div class="customer-field is-third"><label><?=$rtl?'الجنسية':'Nationality'?></label><input class="form-control" name="nationality" value="<?=e($data['nationality']??'')?>"></div>
             <div class="customer-field is-third"><label><?=$rtl?'الجنس':'Gender'?></label><select class="form-select" name="gender"><option value=""><?=$rtl?'اختر':'Select'?></option><option value="male" <?=$data['gender']==='male'?'selected':''?>><?=$rtl?'ذكر':'Male'?></option><option value="female" <?=$data['gender']==='female'?'selected':''?>><?=$rtl?'أنثى':'Female'?></option></select></div>
             <div class="customer-form-divider"></div><h2 class="customer-form-section-title is-full"><?=$rtl?'العنوان والطوارئ':'Address and emergency'?></h2>
-            <div class="customer-field"><label><?=$rtl?'المدينة':'City'?></label><input class="form-control" name="city" value="<?=e($data['city']??'')?>"></div>
-            <div class="customer-field"><label><?=$rtl?'العنوان':'Address'?></label><input class="form-control" name="address" value="<?=e($data['address']??'')?>"></div>
-            <div class="customer-field"><label><?=$rtl?'اسم جهة اتصال الطوارئ':'Emergency contact'?></label><input class="form-control" name="emergency_name" value="<?=e($data['emergency_name']??'')?>"></div>
-            <div class="customer-field"><label><?=$rtl?'هاتف الطوارئ':'Emergency phone'?></label><input class="form-control" name="emergency_phone" value="<?=e($data['emergency_phone']??'')?>"></div>
+            <div class="customer-field is-quarter"><label><?=$rtl?'المدينة':'City'?></label><input class="form-control" name="city" value="<?=e($data['city']??'')?>"></div>
+            <div class="customer-field is-quarter"><label><?=$rtl?'العنوان':'Address'?></label><input class="form-control" name="address" value="<?=e($data['address']??'')?>"></div>
+            <div class="customer-field is-quarter"><label><?=$rtl?'اسم جهة اتصال الطوارئ':'Emergency contact'?></label><input class="form-control" name="emergency_name" value="<?=e($data['emergency_name']??'')?>"></div>
+            <div class="customer-field is-quarter"><label><?=$rtl?'هاتف الطوارئ':'Emergency phone'?></label><input class="form-control" name="emergency_phone" value="<?=e($data['emergency_phone']??'')?>"></div>
             <div class="customer-form-actions"><button class="btn btn-primary" type="submit"><?=$rtl?'حفظ التغييرات':'Save changes'?></button></div>
         </div></form>
     </div>

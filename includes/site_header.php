@@ -2,6 +2,7 @@
 require_once dirname(__DIR__) . '/app/helpers/i18n.php';
 require_once dirname(__DIR__) . '/app/helpers/settings.php';
 $siteSettings = isset($pdo) ? app_settings($pdo) : [];
+if (empty($_SESSION['public_csrf'])) $_SESSION['public_csrf'] = bin2hex(random_bytes(32));
 $siteName = $lang === 'ar' ? ($siteSettings['company_name_ar'] ?? t('site')) : ($siteSettings['company_name_en'] ?? t('site'));
 if (($siteSettings['maintenance_mode'] ?? '0') === '1' && empty($_SESSION['admin_user_id'])) {
     http_response_code(503); header('Retry-After: 3600');
@@ -29,7 +30,7 @@ $myBookingsActive = str_contains($currentPublicPath, '/customer/bookings.php') |
     <link href="/car_rental_system/public/assets/css/account-menu.css?v=3" rel="stylesheet">
     <link href="/car_rental_system/public/assets/css/car-quick-view.css?v=3" rel="stylesheet">
     <link href="/car_rental_system/public/assets/css/publish-pages.css?v=1" rel="stylesheet">
-    <link href="/car_rental_system/public/assets/css/customer.css?v=1" rel="stylesheet">
+    <link href="/car_rental_system/public/assets/css/customer.css?v=2" rel="stylesheet">
     <?php if (!empty($guestFleetShowcase)): ?><link href="/car_rental_system/public/assets/css/guest-fleet.css?v=2" rel="stylesheet"><?php endif; ?>
     <script defer src="/car_rental_system/public/assets/js/theme.js"></script>
     <script defer src="/car_rental_system/public/assets/js/car-quick-view.js?v=2"></script>
