@@ -29,7 +29,7 @@ if(!function_exists('h')){function h(string $value):string{return htmlspecialcha
 <script>document.documentElement.dataset.adminTheme=localStorage.getItem('masarcom-admin-theme')||'light';</script>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
 <link href="/car_rental_system/public/assets/css/admin.css" rel="stylesheet">
-<link href="/car_rental_system/public/assets/css/admin-saas.css?v=8" rel="stylesheet">
+<link href="/car_rental_system/public/assets/css/admin-saas.css?v=9" rel="stylesheet">
 </head>
 <body class="admin-section-<?=h($currentSection)?> admin-page-<?=h(pathinfo($currentFile,PATHINFO_FILENAME))?>">
 <div class="admin-shell">
