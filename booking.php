@@ -5,6 +5,7 @@ require_once __DIR__ . '/app/middleware/customer_auth.php';
 require_once __DIR__ . '/app/helpers/i18n.php';
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/app/helpers/settings.php';
+require_once __DIR__ . '/app/helpers/private_files.php';
 
 $rtl = $lang === 'ar';
 $carId = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT) ?: filter_input(INPUT_POST, 'car_id', FILTER_VALIDATE_INT);
@@ -33,6 +34,28 @@ if (!$customerId) {
     exit($rtl ? 'ملف العميل غير موجود.' : 'Customer profile not found.');
 }
 
+$documentStmt = $pdo->prepare("SELECT document_type,verification_status FROM customer_documents
+    WHERE customer_id=? AND expires_at>=CURDATE() AND verification_status IN ('pending','verified')
+    ORDER BY (verification_status='verified') DESC,id DESC");
+$documentStmt->execute([$customerId]);
+$availableDocuments = [];
+foreach ($documentStmt->fetchAll() as $document) $availableDocuments[$document['document_type']] = $document['verification_status'];
+$hasIdentityDocument = isset($availableDocuments['identity']) || isset($availableDocuments['passport']);
+$hasLicenceDocument = isset($availableDocuments['driving_license']);
+$documentsReady = $hasIdentityDocument && $hasLicenceDocument;
+
+function saveBookingDocumentImage(array $file,string $prefix,bool $rtl): string {
+    if (($file['error']??UPLOAD_ERR_NO_FILE)!==UPLOAD_ERR_OK) throw new RuntimeException($rtl?'اختر صورة واضحة للوثيقة المطلوبة.':'Choose a clear image of the required document.');
+    if (($file['size']??0)>5*1024*1024) throw new RuntimeException($rtl?'يجب ألا يتجاوز حجم صورة الوثيقة 5 ميجابايت.':'Document image must not exceed 5 MB.');
+    $mime=(new finfo(FILEINFO_MIME_TYPE))->file($file['tmp_name']);
+    $types=['image/jpeg'=>'jpg','image/png'=>'png','image/webp'=>'webp'];
+    if(!isset($types[$mime])) throw new RuntimeException($rtl?'صيغة الوثيقة يجب أن تكون JPG أو PNG أو WEBP.':'Document must be JPG, PNG or WEBP.');
+    $directory=private_upload_directory('customer_documents');
+    $filename=$prefix.'_'.bin2hex(random_bytes(12)).'.'.$types[$mime];
+    if(!move_uploaded_file($file['tmp_name'],$directory.'/'.$filename)) throw new RuntimeException($rtl?'تعذر حفظ صورة الوثيقة.':'Could not save document image.');
+    return private_relative_path('customer_documents',$filename);
+}
+
 $branches = $pdo->query('SELECT id,name_ar,name_en FROM branches WHERE status=1 ORDER BY id')->fetchAll();
 $extras = $pdo->query('SELECT id,name_ar,name_en,description_ar,description_en,price,pricing_method FROM extras WHERE status=1 ORDER BY id')->fetchAll();
 $settings = app_settings($pdo);
@@ -53,6 +76,11 @@ $selectedExtras = is_array($_POST['extras'] ?? null) ? $_POST['extras'] : [];
 $customerFullName = trim($_POST['customer_full_name'] ?? trim(($profile['first_name']??'').' '.($profile['last_name']??'')));
 $customerEmail = strtolower(trim($_POST['customer_email'] ?? ($profile['email']??'')));
 $customerPhone = trim($_POST['customer_phone'] ?? ($profile['phone']??''));
+$identityNumber = trim($_POST['identity_number'] ?? '');
+$identityExpires = $_POST['identity_expires_at'] ?? '';
+$licenceNumber = trim($_POST['licence_number'] ?? '');
+$licenceExpires = $_POST['licence_expires_at'] ?? '';
+$storedDocumentPaths = [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!hash_equals($_SESSION['booking_csrf'], $_POST['csrf_token'] ?? '')) {
@@ -60,6 +88,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     if (mb_strlen($customerFullName) < 3 || !filter_var($customerEmail, FILTER_VALIDATE_EMAIL) || mb_strlen(preg_replace('/\D+/','',$customerPhone)) < 6) {
         $errors[] = $rtl ? 'أدخل الاسم الكامل والبريد الإلكتروني ورقم جوال صحيحًا.' : 'Enter a full name, valid email and phone number.';
+    }
+    if (!$hasIdentityDocument) {
+        if ($identityNumber==='' || $identityExpires==='' || strtotime($identityExpires)<=time() || ($_FILES['identity_front']['error']??UPLOAD_ERR_NO_FILE)!==UPLOAD_ERR_OK) {
+            $errors[] = $rtl?'ارفع هوية أو جوازًا ساريًا وأدخل رقمه وتاريخ انتهائه.':'Upload a valid ID/passport with its number and expiry.';
+        }
+    }
+    if (!$hasLicenceDocument) {
+        if ($licenceNumber==='' || $licenceExpires==='' || strtotime($licenceExpires)<=time() || ($_FILES['licence_front']['error']??UPLOAD_ERR_NO_FILE)!==UPLOAD_ERR_OK) {
+            $errors[] = $rtl?'ارفع رخصة قيادة سارية وأدخل رقمها وتاريخ انتهائها.':'Upload a valid driving licence with its number and expiry.';
+        }
     }
 
     $pickupDate = DateTimeImmutable::createFromFormat('Y-m-d\TH:i', $pickupAt) ?: null;
@@ -123,6 +161,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 throw new RuntimeException($rtl ? 'السيارة محجوزة خلال الفترة المحددة، اختر موعدًا آخر.' : 'The car is already booked during this period.');
             }
 
+            if (!$hasIdentityDocument) {
+                $identityPath = saveBookingDocumentImage($_FILES['identity_front']??[],'identity',$rtl);
+                $storedDocumentPaths[] = $identityPath;
+                $pdo->prepare("INSERT INTO customer_documents(customer_id,document_type,document_number,expires_at,front_image,verification_status,created_at,updated_at) VALUES(?,'identity',?,?,?,'pending',NOW(),NOW())")
+                    ->execute([$customerId,$identityNumber,$identityExpires,$identityPath]);
+            }
+            if (!$hasLicenceDocument) {
+                $licencePath = saveBookingDocumentImage($_FILES['licence_front']??[],'licence',$rtl);
+                $storedDocumentPaths[] = $licencePath;
+                $pdo->prepare("INSERT INTO customer_documents(customer_id,document_type,document_number,expires_at,front_image,verification_status,created_at,updated_at) VALUES(?,'driving_license',?,?,?,'pending',NOW(),NOW())")
+                    ->execute([$customerId,$licenceNumber,$licenceExpires,$licencePath]);
+            }
+
             do {
                 $bookingNumber = 'CR-' . date('ymd') . '-' . strtoupper(bin2hex(random_bytes(3)));
                 $numberStmt = $pdo->prepare('SELECT COUNT(*) FROM bookings WHERE booking_number=?');
@@ -157,6 +208,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } catch (Throwable $exception) {
             if ($pdo->inTransaction()) {
                 $pdo->rollBack();
+            }
+            foreach ($storedDocumentPaths as $storedPath) {
+                $absolutePath = __DIR__.'/'.ltrim($storedPath,'/');
+                if (is_file($absolutePath)) @unlink($absolutePath);
             }
             $errors[] = $exception instanceof RuntimeException
                 ? $exception->getMessage()
@@ -217,11 +272,12 @@ require __DIR__ . '/includes/site_header.php';
 <section class="booking-page booking-page-single"><div class="container"><div class="booking-panel">
     <header class="booking-panel-head"><div><a href="cars.php" class="booking-back">← <?=$rtl?'العودة للسيارات':'Back to cars'?></a><span class="booking-step"><?=$rtl?'إتمام الحجز':'COMPLETE BOOKING'?></span><h1><?=$rtl?'رحلتك تبدأ من هنا':'Your journey starts here'?></h1><p><?=$rtl?'راجع بياناتك وحدد تفاصيل الاستلام ثم أرسل الطلب.':'Review your details, choose pickup preferences and submit.'?></p></div><div class="booking-secure"><span>✓</span><?=$rtl?'بياناتك محمية':'Secure details'?></div></header>
     <?php foreach(array_unique($errors) as $error):?><div class="alert alert-danger booking-error"><?=e($error)?></div><?php endforeach;?>
-    <form method="post" id="bookingForm"><input type="hidden" name="csrf_token" value="<?=e($_SESSION['booking_csrf'])?>"><input type="hidden" name="car_id" value="<?=(int)$car['id']?>">
+    <form method="post" enctype="multipart/form-data" id="bookingForm"><input type="hidden" name="csrf_token" value="<?=e($_SESSION['booking_csrf'])?>"><input type="hidden" name="car_id" value="<?=(int)$car['id']?>">
         <div class="booking-layout"><aside class="booking-vehicle"><?php if($car['image_path']):?><img class="booking-car-image" src="/car_rental_system/<?=e($car['image_path'])?>" alt="<?=e($name)?>"><?php else:?><div class="booking-car-placeholder">🚗</div><?php endif;?><div class="booking-vehicle-title"><div><span><?=$rtl?'السيارة المختارة':'Selected car'?></span><h2><?=e($name)?></h2></div><strong><span id="dailyPrice"><?=number_format((float)$car['daily_price'],2,'.','')?></span> <small><?=e($currency)?> / <?=$rtl?'يوم':'day'?></small></strong></div><div class="booking-totals"><div><span><?=$rtl?'الأيام':'Days'?></span><strong id="daysPreview">1</strong></div><div><span><?=$rtl?'الإضافات':'Extras'?></span><strong><span id="extrasPreview">0.00</span> <?=e($currency)?></strong></div><div><span><?=$rtl?'الضريبة':'Tax'?> <?=number_format($taxRate,0)?>%</span><strong><span id="taxPreview">0.00</span> <?=e($currency)?></strong></div><div class="is-total"><span><?=$rtl?'الإجمالي':'Total'?></span><strong><span id="totalPreview"><?=number_format((float)$car['daily_price'],2,'.','')?></span> <?=e($currency)?></strong></div></div><p class="booking-deposit"><?=$rtl?'تأمين مسترد':'Refundable deposit'?>: <?=number_format((float)$car['deposit_amount'],2)?> <?=e($currency)?></p></aside>
             <div class="booking-form-area"><div class="booking-section-title"><span>01</span><div><h2><?=$rtl?'بيانات المستأجر':'Renter details'?></h2><p><?=$rtl?'معبأة من حسابك ويمكنك مراجعتها قبل الإرسال.':'Prefilled from your account and ready to review.'?></p></div></div><div class="row g-2 booking-fields"><div class="col-md-5"><label class="form-label"><?=$rtl?'الاسم الكامل':'Full name'?></label><input class="form-control" name="customer_full_name" value="<?=e($customerFullName)?>" autocomplete="name" required></div><div class="col-md-4"><label class="form-label"><?=$rtl?'البريد الإلكتروني':'Email'?></label><input class="form-control" type="email" name="customer_email" value="<?=e($customerEmail)?>" autocomplete="email" required></div><div class="col-md-3"><label class="form-label"><?=$rtl?'رقم الجوال':'Phone'?></label><input class="form-control" name="customer_phone" value="<?=e($customerPhone)?>" autocomplete="tel" required></div></div>
-                <div class="booking-section-title booking-section-spaced"><span>02</span><div><h2><?=$rtl?'تفاصيل الرحلة':'Trip details'?></h2></div></div><div class="row g-2 booking-fields"><div class="col-md-6"><label class="form-label"><?=$rtl?'موعد الاستلام':'Pickup date'?></label><input class="form-control" id="pickupAt" type="datetime-local" name="pickup_at" value="<?=e($pickupAt)?>" required></div><div class="col-md-6"><label class="form-label"><?=$rtl?'موعد التسليم':'Return date'?></label><input class="form-control" id="returnAt" type="datetime-local" name="return_at" value="<?=e($returnAt)?>" required></div><div class="col-md-6"><label class="form-label"><?=$rtl?'فرع الاستلام':'Pickup branch'?></label><select class="form-select" name="pickup_branch_id" required><?php foreach($branches as $branch):?><option value="<?=(int)$branch['id']?>" <?=$pickupBranchId===(int)$branch['id']?'selected':''?>><?=e($rtl?$branch['name_ar']:$branch['name_en'])?></option><?php endforeach;?></select></div><div class="col-md-6"><label class="form-label"><?=$rtl?'فرع التسليم':'Return branch'?></label><select class="form-select" name="return_branch_id" required><?php foreach($branches as $branch):?><option value="<?=(int)$branch['id']?>" <?=$returnBranchId===(int)$branch['id']?'selected':''?>><?=e($rtl?$branch['name_ar']:$branch['name_en'])?></option><?php endforeach;?></select></div></div>
-                <?php if($extras):?><div class="booking-extras"><div class="booking-section-title"><span>03</span><div><h2><?=$rtl?'إضافات اختيارية':'Optional extras'?></h2></div></div><div class="booking-extras-list"><?php foreach($extras as $extra):$quantity=(int)($selectedExtras[$extra['id']]??0);?><label class="extra-option" data-price="<?=(float)$extra['price']?>" data-method="<?=e($extra['pricing_method'])?>"><span><strong><?=e($rtl?$extra['name_ar']:$extra['name_en'])?></strong><small><?=number_format((float)$extra['price'],2)?> <?=e($currency)?></small></span><input class="form-control extra-quantity" type="number" min="0" max="10" name="extras[<?=(int)$extra['id']?>]" value="<?=$quantity?>" aria-label="<?=$rtl?'الكمية':'Quantity'?>"></label><?php endforeach;?></div></div><?php endif;?>
+                <div class="booking-documents <?=$documentsReady?'is-ready':''?>"><div class="booking-section-title"><span>02</span><div><h2><?=$rtl?'الوثائق المطلوبة':'Required documents'?></h2><p><?=$documentsReady?($rtl?'وثائقك محفوظة وصالحة لهذا الحجز.':'Your saved documents are valid for this booking.'):($rtl?'مطلوبة مرة واحدة، ثم نعيد استخدامها في الحجوزات القادمة.':'Required once and reused for future bookings.')?></p></div></div><?php if($documentsReady):?><div class="booking-documents-ready"><svg viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/><circle cx="12" cy="12" r="9"/></svg><span><?=$rtl?'تم العثور على الهوية ورخصة القيادة — يمكنك المتابعة.':'ID and driving licence found — you can continue.'?></span><a href="customer/documents.php"><?=$rtl?'عرض':'View'?></a></div><?php else:?><div class="booking-document-grid"><?php if(!$hasIdentityDocument):?><div class="booking-document-item"><strong><?=$rtl?'الهوية أو الجواز':'ID or passport'?></strong><div><label><?=$rtl?'رقم الوثيقة':'Document number'?></label><input class="form-control" name="identity_number" value="<?=e($identityNumber)?>" required></div><div><label><?=$rtl?'تاريخ الانتهاء':'Expiry date'?></label><input class="form-control" type="date" name="identity_expires_at" value="<?=e($identityExpires)?>" required></div><div class="is-file"><label><?=$rtl?'صورة واضحة للوجه الأمامي':'Clear front image'?></label><input class="form-control" type="file" name="identity_front" accept="image/jpeg,image/png,image/webp" required></div></div><?php endif;?><?php if(!$hasLicenceDocument):?><div class="booking-document-item"><strong><?=$rtl?'رخصة القيادة':'Driving licence'?></strong><div><label><?=$rtl?'رقم الرخصة':'Licence number'?></label><input class="form-control" name="licence_number" value="<?=e($licenceNumber)?>" required></div><div><label><?=$rtl?'تاريخ الانتهاء':'Expiry date'?></label><input class="form-control" type="date" name="licence_expires_at" value="<?=e($licenceExpires)?>" required></div><div class="is-file"><label><?=$rtl?'صورة واضحة للوجه الأمامي':'Clear front image'?></label><input class="form-control" type="file" name="licence_front" accept="image/jpeg,image/png,image/webp" required></div></div><?php endif;?></div><p class="booking-document-note">🔒 <?=$rtl?'تُحفظ الصور في مساحة خاصة ولا تظهر للعامة. الحد الأقصى 5MB للصورة.':'Images are privately stored. Maximum 5 MB per image.'?></p><?php endif;?></div>
+                <div class="booking-section-title booking-section-spaced"><span>03</span><div><h2><?=$rtl?'تفاصيل الرحلة':'Trip details'?></h2></div></div><div class="row g-2 booking-fields"><div class="col-md-6"><label class="form-label"><?=$rtl?'موعد الاستلام':'Pickup date'?></label><input class="form-control" id="pickupAt" type="datetime-local" name="pickup_at" value="<?=e($pickupAt)?>" required></div><div class="col-md-6"><label class="form-label"><?=$rtl?'موعد التسليم':'Return date'?></label><input class="form-control" id="returnAt" type="datetime-local" name="return_at" value="<?=e($returnAt)?>" required></div><div class="col-md-6"><label class="form-label"><?=$rtl?'فرع الاستلام':'Pickup branch'?></label><select class="form-select" name="pickup_branch_id" required><?php foreach($branches as $branch):?><option value="<?=(int)$branch['id']?>" <?=$pickupBranchId===(int)$branch['id']?'selected':''?>><?=e($rtl?$branch['name_ar']:$branch['name_en'])?></option><?php endforeach;?></select></div><div class="col-md-6"><label class="form-label"><?=$rtl?'فرع التسليم':'Return branch'?></label><select class="form-select" name="return_branch_id" required><?php foreach($branches as $branch):?><option value="<?=(int)$branch['id']?>" <?=$returnBranchId===(int)$branch['id']?'selected':''?>><?=e($rtl?$branch['name_ar']:$branch['name_en'])?></option><?php endforeach;?></select></div></div>
+                <?php if($extras):?><div class="booking-extras"><div class="booking-section-title"><span>04</span><div><h2><?=$rtl?'إضافات اختيارية':'Optional extras'?></h2></div></div><div class="booking-extras-list"><?php foreach($extras as $extra):$quantity=(int)($selectedExtras[$extra['id']]??0);?><label class="extra-option" data-price="<?=(float)$extra['price']?>" data-method="<?=e($extra['pricing_method'])?>"><span><strong><?=e($rtl?$extra['name_ar']:$extra['name_en'])?></strong><small><?=number_format((float)$extra['price'],2)?> <?=e($currency)?></small></span><input class="form-control extra-quantity" type="number" min="0" max="10" name="extras[<?=(int)$extra['id']?>]" value="<?=$quantity?>" aria-label="<?=$rtl?'الكمية':'Quantity'?>"></label><?php endforeach;?></div></div><?php endif;?>
                 <div class="booking-finish"><div><label class="form-label"><?=$rtl?'ملاحظة اختيارية':'Optional note'?></label><input class="form-control" name="customer_notes" maxlength="1000" value="<?=e($notes)?>" placeholder="<?=$rtl?'مثال: وقت وصول الرحلة أو طلب خاص':'Flight arrival time or a special request'?>"></div><button class="btn btn-primary" type="submit"><?=$rtl?'إرسال طلب الحجز':'Submit booking request'?></button></div><p class="booking-policy"><?=($settings['booking_auto_confirm']??'0')==='1'?($rtl?'سيُؤكد الحجز تلقائيًا عند توفر الفترة.':'Booking confirms automatically when available.'):($rtl?'سيظهر الطلب في حجوزاتي بعد إرساله وتتم مراجعته من الفريق.':'Your request will appear in My bookings for review.')?></p>
             </div></div>
     </form>

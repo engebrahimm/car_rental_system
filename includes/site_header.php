@@ -24,11 +24,12 @@ $myBookingsActive = str_contains($currentPublicPath, '/customer/bookings.php') |
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap<?= $rtl ? '.rtl' : '' ?>.min.css" rel="stylesheet">
     <link href="/car_rental_system/public/assets/css/site.css?v=5" rel="stylesheet">
     <script>document.documentElement.dataset.theme=localStorage.getItem('masarcom-theme')||'light';</script>
-    <link href="/car_rental_system/public/assets/css/booking.css?v=4" rel="stylesheet">
-    <link href="/car_rental_system/public/assets/css/theme-pages.css?v=3" rel="stylesheet">
+    <link href="/car_rental_system/public/assets/css/booking.css?v=5" rel="stylesheet">
+    <link href="/car_rental_system/public/assets/css/theme-pages.css?v=4" rel="stylesheet">
     <link href="/car_rental_system/public/assets/css/account-menu.css?v=3" rel="stylesheet">
     <link href="/car_rental_system/public/assets/css/car-quick-view.css?v=3" rel="stylesheet">
     <link href="/car_rental_system/public/assets/css/publish-pages.css?v=1" rel="stylesheet">
+    <link href="/car_rental_system/public/assets/css/customer.css?v=1" rel="stylesheet">
     <?php if (!empty($guestFleetShowcase)): ?><link href="/car_rental_system/public/assets/css/guest-fleet.css?v=2" rel="stylesheet"><?php endif; ?>
     <script defer src="/car_rental_system/public/assets/js/theme.js"></script>
     <script defer src="/car_rental_system/public/assets/js/car-quick-view.js?v=2"></script>
@@ -68,6 +69,8 @@ $myBookingsActive = str_contains($currentPublicPath, '/customer/bookings.php') |
                         <li><a class="dropdown-item" href="/car_rental_system/customer/dashboard.php"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span><?= $rtl?'نظرة عامة':'Overview' ?></span></a></li>
                         <li><a class="dropdown-item" href="/car_rental_system/customer/bookings.php"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span><?= $rtl?'حجوزاتي':'My bookings' ?></span></a></li>
                         <li><a class="dropdown-item" href="/car_rental_system/customer/profile.php"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span><?= $rtl?'الملف الشخصي':'Profile' ?></span></a></li>
+                        <li><a class="dropdown-item" href="/car_rental_system/customer/documents.php"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span><?= $rtl?'الوثائق':'Documents' ?></span></a></li>
+                        <li><a class="dropdown-item" href="/car_rental_system/customer/reviews.php"><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg><span><?= $rtl?'تقييماتي':'My reviews' ?></span></a></li>
                         <li><hr class="dropdown-divider"></li>
                         <li><a class="dropdown-item account-logout-item" href="/car_rental_system/customer/logout.php"><svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3M14 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5"/></svg><span><?= $rtl?'تسجيل الخروج':'Logout' ?></span></a></li>
                     </ul>
