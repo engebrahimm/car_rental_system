@@ -1,0 +1,3 @@
+أضف داخل مجموعة أزرار صفحة admin/cars/view.php:
+<a class="btn btn-info" href="features.php?car_id=<?=$id?>">المميزات</a>
+

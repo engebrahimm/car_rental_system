@@ -1,0 +1,30 @@
+<?php $fuelTypes=['petrol'=>'بنزين','diesel'=>'ديزل','electric'=>'كهرباء','hybrid'=>'هجين'];$statuses=['available'=>'متاحة','reserved'=>'محجوزة','rented'=>'مؤجرة','maintenance'=>'صيانة','inactive'=>'غير نشطة','damaged'=>'متضررة']; ?>
+<input type="hidden" name="csrf_token" value="<?=h($_SESSION['csrf_token'])?>">
+<div class="row g-3">
+<div class="col-md-4"><label class="form-label">الفرع</label><select class="form-select" name="branch_id" required><option value="">اختر الفرع</option><?php foreach($branches as $row):?><option value="<?=(int)$row['id']?>" <?=$data['branch_id']==$row['id']?'selected':''?>><?=h($row['name_ar'])?></option><?php endforeach;?></select></div>
+<div class="col-md-4"><label class="form-label">التصنيف</label><select class="form-select" name="category_id" required><option value="">اختر التصنيف</option><?php foreach($categories as $row):?><option value="<?=(int)$row['id']?>" <?=$data['category_id']==$row['id']?'selected':''?>><?=h($row['name_ar'])?></option><?php endforeach;?></select></div>
+<div class="col-md-4"><label class="form-label">الماركة والموديل</label><select class="form-select" name="model_id" required><option value="">اختر الموديل</option><?php foreach($models as $row):?><option value="<?=(int)$row['id']?>" <?=$data['model_id']==$row['id']?'selected':''?>><?=h($row['brand_ar'].' — '.$row['name_ar'])?></option><?php endforeach;?></select></div>
+<div class="col-md-4"><label class="form-label">رقم اللوحة</label><input class="form-control" name="plate_number" maxlength="50" value="<?=h($data['plate_number'])?>" required></div>
+<div class="col-md-4"><label class="form-label">رقم الهيكل VIN</label><input class="form-control" name="vin_number" maxlength="100" value="<?=h($data['vin_number'])?>"></div>
+<div class="col-md-4"><label class="form-label">سنة الصنع</label><input class="form-control" type="number" name="year" min="1950" max="<?=date('Y')+1?>" value="<?=h((string)$data['year'])?>" required></div>
+<div class="col-md-3"><label class="form-label">اللون بالعربية</label><input class="form-control" name="color_ar" maxlength="50" value="<?=h($data['color_ar'])?>" required></div>
+<div class="col-md-3"><label class="form-label">اللون بالإنجليزية</label><input class="form-control" name="color_en" maxlength="50" value="<?=h($data['color_en'])?>" required></div>
+<div class="col-md-3"><label class="form-label">ناقل الحركة</label><select class="form-select" name="transmission"><option value="automatic" <?=$data['transmission']==='automatic'?'selected':''?>>أوتوماتيك</option><option value="manual" <?=$data['transmission']==='manual'?'selected':''?>>عادي</option></select></div>
+<div class="col-md-3"><label class="form-label">نوع الوقود</label><select class="form-select" name="fuel_type"><?php foreach($fuelTypes as $key=>$label):?><option value="<?=h($key)?>" <?=$data['fuel_type']===$key?'selected':''?>><?=h($label)?></option><?php endforeach;?></select></div>
+<div class="col-md-3"><label class="form-label">عدد المقاعد</label><input class="form-control" type="number" min="1" max="60" name="seats_count" value="<?=h((string)$data['seats_count'])?>" required></div>
+<div class="col-md-3"><label class="form-label">عدد الأبواب</label><input class="form-control" type="number" min="1" max="10" name="doors_count" value="<?=h((string)$data['doors_count'])?>"></div>
+<div class="col-md-3"><label class="form-label">عدد الحقائب</label><input class="form-control" type="number" min="0" max="20" name="bags_count" value="<?=h((string)$data['bags_count'])?>"></div>
+<div class="col-md-3"><label class="form-label">حجم المحرك</label><input class="form-control" name="engine_size" maxlength="30" placeholder="مثال: 2.0L" value="<?=h($data['engine_size'])?>"></div>
+<div class="col-md-3"><label class="form-label">العداد الحالي</label><input class="form-control" type="number" min="0" step="0.01" name="current_mileage" value="<?=h((string)$data['current_mileage'])?>"></div>
+<div class="col-md-3"><label class="form-label">السعر اليومي</label><input class="form-control" type="number" min="0" step="0.01" name="daily_price" value="<?=h((string)$data['daily_price'])?>" required></div>
+<div class="col-md-3"><label class="form-label">السعر الأسبوعي</label><input class="form-control" type="number" min="0" step="0.01" name="weekly_price" value="<?=h((string)$data['weekly_price'])?>"></div>
+<div class="col-md-3"><label class="form-label">السعر الشهري</label><input class="form-control" type="number" min="0" step="0.01" name="monthly_price" value="<?=h((string)$data['monthly_price'])?>"></div>
+<div class="col-md-3"><label class="form-label">مبلغ التأمين</label><input class="form-control" type="number" min="0" step="0.01" name="deposit_amount" value="<?=h((string)$data['deposit_amount'])?>"></div>
+<div class="col-md-3"><label class="form-label">الحد الأدنى لعمر السائق</label><input class="form-control" type="number" min="18" max="99" name="minimum_driver_age" value="<?=h((string)$data['minimum_driver_age'])?>"></div>
+<div class="col-md-3"><label class="form-label">حالة السيارة</label><select class="form-select" name="status"><?php foreach($statuses as $key=>$label):?><option value="<?=h($key)?>" <?=$data['status']===$key?'selected':''?>><?=h($label)?></option><?php endforeach;?></select></div>
+<?php if (!empty($showImageUpload)): ?>
+<div class="col-12"><div class="border rounded-3 p-3 bg-light"><label class="form-label fw-bold">صور السيارة</label><input class="form-control" type="file" name="images[]" accept="image/jpeg,image/png,image/webp" multiple required><div class="form-text">يمكن اختيار عدة صور. الصيغ: JPG وPNG وWEBP، وبحد أقصى 5MB للصورة. أول صورة ستكون الرئيسية.</div></div></div>
+<?php endif; ?>
+<div class="col-12"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" name="is_featured" id="featured" <?=$data['is_featured']?'checked':''?>><label class="form-check-label" for="featured">إظهار كسيارة مميزة في الموقع</label></div></div>
+<div class="col-12 d-flex gap-2"><button class="btn btn-primary"><?=$submitLabel?></button><a class="btn btn-outline-secondary" href="index.php">إلغاء</a></div>
+</div>

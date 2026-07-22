@@ -1,0 +1,27 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/app/helpers/i18n.php';
+require_once __DIR__.'/config/database.php';
+
+$rtl=$lang==='ar';
+if(empty($_SESSION['contact_csrf'])) $_SESSION['contact_csrf']=bin2hex(random_bytes(32));
+$errors=[];$success=false;
+if($_SERVER['REQUEST_METHOD']==='POST'){
+    if(!hash_equals($_SESSION['contact_csrf'],$_POST['csrf_token']??'')) $errors[]=$rtl?'انتهت صلاحية الطلب.':'The request expired.';
+    $name=trim($_POST['name']??'');$email=strtolower(trim($_POST['email']??''));$phone=trim($_POST['phone']??'');$subject=trim($_POST['subject']??'');$message=trim($_POST['message']??'');
+    if($name===''||!filter_var($email,FILTER_VALIDATE_EMAIL)||$subject===''||mb_strlen($message)<10) $errors[]=$rtl?'أدخل الاسم والبريد والموضوع ورسالة واضحة.':'Enter a valid name, email, subject and message.';
+    if(mb_strlen($message)>5000) $errors[]=$rtl?'الرسالة طويلة جدًا.':'Message is too long.';
+    if(!$errors){$pdo->prepare("INSERT INTO contact_messages(name,email,phone,subject,message,status,created_at,updated_at) VALUES(?,?,?,?,?,'new',NOW(),NOW())")->execute([$name,$email,$phone?:null,$subject,$message]);unset($_SESSION['contact_csrf']);$success=true;}
+}
+$settings=[];
+foreach($pdo->query("SELECT setting_key,setting_value FROM settings WHERE setting_key IN ('company_phone','company_email','company_whatsapp','company_address_ar','company_address_en','support_phone','support_email','support_whatsapp')")->fetchAll() as $s) $settings[$s['setting_key']]=$s['setting_value'];
+$branches=$pdo->query('SELECT id,name_ar,name_en,city,address_ar,address_en,opening_time,closing_time FROM branches WHERE status=1 ORDER BY id LIMIT 3')->fetchAll();
+$phone=$settings['company_phone']??$settings['support_phone']??'—';
+$email=$settings['company_email']??$settings['support_email']??'—';
+$whatsapp=$settings['company_whatsapp']??$settings['support_whatsapp']??'—';
+$address=$settings[$rtl?'company_address_ar':'company_address_en']??'—';
+$siteTitle=$rtl?'تواصل معنا':'Contact us';
+require __DIR__.'/includes/site_header.php';
+?>
+<section class="public-page contact-public"><div class="container"><header class="public-page-hero"><a href="index.php" class="page-eyebrow text-decoration-none"><?=$rtl?'العودة للرئيسية':'Back home'?></a><h1><?=$rtl?'نحن قريبون عندما تحتاجنا':'We are here when you need us'?></h1><p><?=$rtl?'استفسار عن حجز أو سيارة أو فرع؟ أرسل رسالتك وسيتابعها فريق مساركم.':'Questions about a booking, vehicle or branch? Send us a message and the MASARCOM team will follow up.'?></p></header><div class="contact-layout"><aside class="contact-panel"><h2><?=$rtl?'قنوات التواصل':'Contact channels'?></h2><div class="contact-method"><span><?=$rtl?'الهاتف':'Phone'?></span><a href="tel:<?=e($phone)?>"><?=e($phone)?></a></div><div class="contact-method"><span><?=$rtl?'البريد':'Email'?></span><a href="mailto:<?=e($email)?>"><?=e($email)?></a></div><div class="contact-method"><span>WhatsApp</span><strong><?=e($whatsapp)?></strong></div><div class="contact-method"><span><?=$rtl?'العنوان':'Address'?></span><strong><?=e($address)?></strong></div><div class="contact-branches"><div class="d-flex justify-content-between align-items-center"><h3><?=$rtl?'فروع قريبة':'Nearby branches'?></h3><a href="branches.php"><?=$rtl?'عرض الكل':'View all'?></a></div><?php foreach($branches as $branch):?><div><strong><?=e($rtl?$branch['name_ar']:$branch['name_en'])?></strong><span><?=e($rtl?$branch['address_ar']:$branch['address_en'])?> · <?=e(substr((string)$branch['opening_time'],0,5))?>–<?=e(substr((string)$branch['closing_time'],0,5))?></span></div><?php endforeach;?></div></aside><div class="contact-form-card"><?php if($success):?><div class="contact-success"><strong><?=$rtl?'وصلت رسالتك بنجاح':'Message received'?></strong><p><?=$rtl?'سيتواصل معك فريقنا قريبًا.':'Our team will contact you shortly.'?></p><a class="btn btn-primary" href="index.php"><?=$rtl?'العودة للرئيسية':'Back home'?></a></div><?php else:foreach($errors as $error):?><div class="alert alert-danger"><?=e($error)?></div><?php endforeach;?><div class="contact-form-head"><span><?=$rtl?'أرسل رسالة':'Send a message'?></span><h2><?=$rtl?'كيف يمكننا مساعدتك؟':'How can we help?'?></h2></div><form method="post"><input type="hidden" name="csrf_token" value="<?=e($_SESSION['contact_csrf'])?>"><div class="row g-3"><div class="col-md-6"><label class="form-label"><?=$rtl?'الاسم':'Name'?></label><input class="form-control" name="name" value="<?=e($_POST['name']??'')?>" required></div><div class="col-md-6"><label class="form-label"><?=$rtl?'البريد':'Email'?></label><input class="form-control" type="email" name="email" value="<?=e($_POST['email']??'')?>" required></div><div class="col-md-6"><label class="form-label"><?=$rtl?'الهاتف':'Phone'?></label><input class="form-control" name="phone" value="<?=e($_POST['phone']??'')?>"></div><div class="col-md-6"><label class="form-label"><?=$rtl?'الموضوع':'Subject'?></label><input class="form-control" name="subject" value="<?=e($_POST['subject']??'')?>" required></div><div class="col-12"><label class="form-label"><?=$rtl?'الرسالة':'Message'?></label><textarea class="form-control" name="message" rows="6" maxlength="5000" required><?=e($_POST['message']??'')?></textarea></div><div class="col-12"><button class="btn btn-primary w-100"><?=$rtl?'إرسال الرسالة':'Send message'?></button></div></div></form><?php endif;?></div></div></div></section>
+<?php require __DIR__.'/includes/site_footer.php';

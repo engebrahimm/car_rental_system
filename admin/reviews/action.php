@@ -1,0 +1,2 @@
+<?php
+declare(strict_types=1);require_once dirname(__DIR__,2).'/app/middleware/auth.php';require_once dirname(__DIR__,2).'/config/database.php';if($_SERVER['REQUEST_METHOD']!=='POST'){header('Location:index.php');exit;}$id=filter_input(INPUT_POST,'id',FILTER_VALIDATE_INT);$status=$_POST['status']??'';if(!$id||!in_array($status,['published','hidden'],true)||!hash_equals($_SESSION['csrf_token']??'',$_POST['csrf_token']??'')){exit('طلب غير صالح.');}$pdo->prepare('UPDATE reviews SET status=?,updated_at=NOW() WHERE id=?')->execute([$status,$id]);header('Location:index.php');exit;
