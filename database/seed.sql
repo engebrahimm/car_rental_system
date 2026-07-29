@@ -36,7 +36,10 @@ INSERT INTO settings(setting_key,setting_value,value_type,is_public) VALUES
 ('booking_auto_confirm','0','boolean',0),('maintenance_mode','0','boolean',0)
 ON DUPLICATE KEY UPDATE setting_value=VALUES(setting_value),value_type=VALUES(value_type),is_public=VALUES(is_public);
 
-INSERT INTO payment_methods(name_ar,name_en,code,instructions_ar,instructions_en,status) VALUES
-('تحويل بنكي','Bank transfer','bank_transfer','أدخل رقم الحوالة وأرفق الإيصال.','Enter the transfer number and attach the receipt.',1),
-('نقداً','Cash','cash','يتم الدفع في الفرع.','Pay at the branch.',1)
-ON DUPLICATE KEY UPDATE name_ar=VALUES(name_ar),name_en=VALUES(name_en),instructions_ar=VALUES(instructions_ar),instructions_en=VALUES(instructions_en),status=VALUES(status);
+INSERT INTO payment_methods
+(name_ar,name_en,code,logo_path,account_holder,account_number,is_manual_wallet,sort_order,instructions_ar,instructions_en,status) VALUES
+('جيب','Jabe','jabe','public/assets/images/wallets/jabe.webp','ابراهيم صالح','782246886',1,10,'حوّل مبلغ الحجز إلى الحساب الموضح ثم أرفق سند التحويل.','Transfer the booking amount to the shown account, then upload the receipt.',1),
+('فلوسك','Floosak','flosk','public/assets/images/wallets/flosk.jpg','ابراهيم صالح','782246886',1,20,'حوّل مبلغ الحجز إلى الحساب الموضح ثم أرفق سند التحويل.','Transfer the booking amount to the shown account, then upload the receipt.',1),
+('جوالي','Jawali','jawali','public/assets/images/wallets/jawali.png','ابراهيم صالح','782246886',1,30,'حوّل مبلغ الحجز إلى الحساب الموضح ثم أرفق سند التحويل.','Transfer the booking amount to the shown account, then upload the receipt.',1),
+('حاسب','Haseb','haseb','public/assets/images/wallets/haseb.png','ابراهيم صالح','782246886',1,40,'حوّل مبلغ الحجز إلى الحساب الموضح ثم أرفق سند التحويل.','Transfer the booking amount to the shown account, then upload the receipt.',1)
+ON DUPLICATE KEY UPDATE name_ar=VALUES(name_ar),name_en=VALUES(name_en),logo_path=VALUES(logo_path),account_holder=VALUES(account_holder),account_number=VALUES(account_number),is_manual_wallet=VALUES(is_manual_wallet),sort_order=VALUES(sort_order),instructions_ar=VALUES(instructions_ar),instructions_en=VALUES(instructions_en),status=VALUES(status);

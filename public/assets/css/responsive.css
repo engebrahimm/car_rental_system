@@ -1,0 +1,192 @@
+/* MASARCOM public responsive layer
+   Loaded last so every public and customer page shares the same viewport rules. */
+html,body{max-width:100%;overflow-x:clip}
+body{min-width:0}
+img,video,canvas{max-width:100%}
+main,.container,.row,.row>*,[class*=grid],[class*=layout],[class*=panel],[class*=card]{min-width:0}
+input,select,textarea,button{max-width:100%}
+.booking-document-item .is-file{position:relative;min-width:0;overflow:hidden}
+.booking-file-native{inset:0 auto auto 0!important;max-width:1px!important}
+.table-responsive{-webkit-overflow-scrolling:touch;overscroll-behavior-inline:contain}
+.text-break-safe,.public-content,.contact-method strong,.contact-method a,.customer-field,.booking-view-note p{overflow-wrap:anywhere}
+
+@media(max-width:1199.98px){
+  .hero .container,.guest-fleet .container{max-width:960px}
+  .booking-page-single .booking-panel{max-width:100%}
+}
+
+@media(max-width:991.98px){
+  .site-nav .container{flex-wrap:wrap}
+  .site-nav .navbar-collapse{width:100%}
+  .site-nav .primary-nav{width:100%;margin:0!important}
+  .site-nav .nav-link{width:100%;padding:.68rem .8rem!important;border-radius:10px}
+  .site-nav .nav-utilities{width:100%;justify-content:flex-start}
+  .site-nav .nav-login-link,.site-nav .nav-register-button{min-height:42px;display:inline-flex;align-items:center;justify-content:center}
+  .hero .row{row-gap:34px}
+  .hero-copy{max-width:720px;margin-inline:auto}
+  .hero-car{margin-inline:auto}
+  .cars-intro,.bookings-head,.account-hero{gap:16px}
+  .filters-panel form>.row,.cars-filters form>.row{row-gap:10px}
+  .contact-method strong,.contact-method a{max-width:68%}
+  .booking-page-single .booking-vehicle{grid-template-columns:minmax(165px,220px) minmax(0,1fr)}
+  .booking-view-car{grid-template-columns:minmax(150px,190px) minmax(0,1fr)}
+  .account-dropdown{max-width:calc(100vw - 28px)}
+}
+
+@media(max-width:767.98px){
+  :root{--mobile-gutter:14px}
+  .container{--bs-gutter-x:calc(var(--mobile-gutter) * 2)}
+  .site-nav{min-height:64px!important}
+  .site-nav .masar-brand{min-width:0}
+  .site-nav .masar-brand span{min-width:0}
+  .site-nav .masar-brand strong,.site-nav .masar-brand small{white-space:nowrap}
+  .site-nav .navbar-toggler{width:42px;height:42px;padding:7px;border-radius:12px}
+  .site-nav .nav-utilities{gap:7px!important}
+  .site-nav .admin-return-link{max-width:100%}
+  .hero{padding:52px 0 70px!important}
+  .hero h1{max-width:100%;min-height:0;font-size:clamp(1.9rem,9vw,2.45rem);line-height:1.32}
+  .hero p{min-height:0;font-size:.92rem;line-height:1.85}
+  .hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:9px}
+  .hero-actions .btn{flex:1 1 150px;max-width:260px}
+  .hero-logo-stage{width:min(230px,68vw)!important;max-width:100%;border-radius:28px!important}
+  .section-space{padding:44px 0!important}
+  .section-head h2,.guest-fleet-head h1,.why-intro h2{font-size:clamp(1.55rem,7vw,2rem)!important}
+  .guest-fleet-head{display:block!important}
+  .guest-fleet-card{flex-basis:86%!important}
+  .guest-fleet-media{height:195px!important}
+  .cars-intro,.bookings-head,.account-hero,.public-page-hero{border-radius:18px!important}
+  .cars-intro h1,.bookings-head h1,.account-hero h1{font-size:clamp(1.45rem,7vw,1.9rem)!important}
+  .cars-count{align-self:flex-start}
+  .filters-panel.cars-filters{padding:14px!important}
+  .filters-panel .btn,.cars-filters .btn{width:100%}
+  .car-media .car-image,.car-media .car-placeholder{height:195px!important}
+  .car-title-row{gap:9px}
+  .car-name{font-size:1rem}
+  .booking-page-single .booking-panel{padding:15px!important}
+  .booking-page-single .booking-panel-head{display:block}
+  .booking-page-single .booking-panel-head h1{font-size:1.55rem}
+  .booking-page-single .booking-panel-head p{font-size:.72rem}
+  .booking-page-single .booking-vehicle{grid-template-columns:120px minmax(0,1fr)!important;gap:11px!important}
+  .booking-page-single .booking-car-image,.booking-page-single .booking-car-placeholder{height:112px!important}
+  .booking-page-single .booking-form-area{padding-inline:0!important}
+  .booking-fields>[class*=col-]{width:100%!important}
+  .booking-document-grid{grid-template-columns:1fr!important}
+  .booking-extras-list{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .booking-finish{grid-template-columns:1fr!important}
+  .booking-finish .btn{width:100%}
+  .booking-view-head{flex-wrap:wrap}
+  .booking-view-car{grid-template-columns:115px minmax(0,1fr)!important}
+  .booking-view-contact,.booking-contact{grid-template-columns:1fr!important}
+  .booking-view-actions{align-items:stretch;flex-direction:column}
+  .booking-view-actions .btn{width:100%}
+  .customer-hub-head{gap:15px}
+  .customer-identity{min-width:0}
+  .customer-identity>div:last-child{min-width:0}
+  .customer-identity h1,.customer-identity p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .customer-section-head,.customer-page-toolbar,.document-readiness,.reviews-help{gap:11px}
+  .customer-form-actions .btn{width:100%;min-width:0}
+  .review-card{align-items:flex-start;flex-direction:column}
+  .review-card .btn{width:100%}
+  .public-page{padding:16px 0 42px!important}
+  .public-page-hero,.public-content,.contact-panel,.contact-form-card{padding:19px 17px!important}
+  .public-page-hero h1{font-size:clamp(1.75rem,9vw,2.35rem)}
+  .public-content h2{font-size:1.15rem}
+  .public-content p,.public-content li{font-size:.88rem;line-height:1.85}
+  .faq-item summary{padding:15px;gap:12px}
+  .contact-method{gap:10px}
+  .contact-form-card .row{--bs-gutter-y:.75rem}
+  .account-dropdown{width:min(245px,calc(100vw - 24px))!important}
+  .footer-brand{align-items:center}
+  .footer-bottom{align-items:center!important}
+}
+
+@media(max-width:575.98px){
+  :root{--mobile-gutter:12px}
+  .site-nav .masar-brand img{width:38px!important;height:38px!important}
+  .site-nav .masar-brand strong{font-size:.9rem!important}
+  .site-nav .masar-brand small{font-size:.52rem!important}
+  .site-nav .navbar-toggler{width:39px;height:39px}
+  .site-nav .nav-utilities{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}
+  .site-nav .nav-utilities>.theme-toggle,.site-nav .nav-utilities>.language-compact,.site-nav .nav-utilities>.account-menu{justify-self:start}
+  .site-nav .nav-login-link,.site-nav .nav-register-button,.site-nav .admin-return-link{width:100%;margin:0!important}
+  .site-nav .account-menu>.account-dropdown{inset-inline-start:0!important;inset-inline-end:auto!important}
+  .hero{padding-top:44px!important}
+  .hero-actions .btn{max-width:none}
+  .guest-fleet{padding:40px 0 46px!important}
+  .guest-fleet-card{flex-basis:91%!important;border-radius:20px!important}
+  .guest-fleet-media{height:175px!important;padding:14px!important}
+  .guest-fleet-card-body{padding:15px!important}
+  .why-feature{align-items:flex-start!important;padding:13px!important}
+  .why-feature>span{width:40px!important;height:40px!important;flex-basis:40px!important}
+  .car-body{padding:16px!important}
+  .car-card-footer{align-items:flex-start;flex-direction:column}
+  .car-card-footer .btn{width:100%}
+  .bookings-head>.btn{width:100%}
+  .booking-tile-media{height:185px!important}
+  .booking-tile-body{padding:16px!important}
+  .booking-page-single .container,.booking-view-page>.container{--bs-gutter-x:18px}
+  .booking-page-single .booking-panel{padding:13px!important;border-radius:16px!important}
+  .booking-page-single .booking-vehicle{display:block!important}
+  .booking-page-single .booking-car-image,.booking-page-single .booking-car-placeholder{width:100%;height:170px!important;margin-bottom:10px}
+  .booking-page-single .booking-vehicle-title{align-items:flex-start;flex-direction:row!important}
+  .booking-page-single .booking-totals{grid-template-columns:1fr 1fr}
+  .booking-extras-list{grid-template-columns:1fr!important}
+  .booking-document-item{grid-template-columns:1fr!important}
+  .booking-file-control{align-items:stretch;flex-direction:column}
+  .booking-file-action{justify-content:center}
+  .booking-view-head{display:block}
+  .booking-view-head-side{align-items:flex-start!important;margin-top:9px}
+  .booking-view-car{display:block!important}
+  .booking-view-car img,.booking-view-placeholder{width:100%;height:160px!important;margin-bottom:10px}
+  .booking-view-finance{grid-template-columns:1fr 1fr!important}
+  .booking-view-mini{grid-template-columns:1fr 1fr}
+  .customer-hub-head,.account-hero{display:block!important}
+  .customer-logout{margin-top:14px}
+  .customer-summary-grid,.customer-action-grid{grid-template-columns:1fr!important}
+  .customer-readiness{grid-template-columns:36px minmax(0,1fr)!important}
+  .customer-form-aside{align-items:flex-start!important}
+  .customer-form-body,.documents-panel,.reviews-panel{padding:13px!important}
+  .customer-page-toolbar,.document-readiness,.reviews-help{align-items:stretch!important;flex-direction:column!important}
+  .document-readiness .btn,.reviews-help .btn{width:100%}
+  .public-page-cta,.care-notice{padding:18px!important}
+  .contact-method{align-items:flex-start;flex-direction:column}
+  .contact-method strong,.contact-method a{max-width:100%;text-align:start}
+  .contact-success{min-height:300px}
+  .footer-main .row>[class*=col-]{width:100%}
+  .footer-main{padding-block:32px!important}
+}
+
+@media(max-width:380px){
+  :root{--mobile-gutter:10px}
+  .site-nav .masar-brand span{display:none}
+  .site-nav .nav-utilities{grid-template-columns:1fr}
+  .site-nav .nav-utilities>.theme-toggle,.site-nav .nav-utilities>.language-compact,.site-nav .nav-utilities>.account-menu{justify-self:stretch}
+  .site-nav .theme-toggle,.site-nav .language-compact,.site-nav .account-menu-button{width:100%!important;border-radius:10px!important}
+  .hero h1{font-size:1.72rem}
+  .hero p{font-size:.84rem}
+  .hero-logo-stage{width:min(195px,65vw)!important}
+  .guest-fleet-card{flex-basis:94%!important}
+  .guest-fleet-media{height:158px!important}
+  .booking-grid{--bs-gutter-x:0;margin-inline:0!important}
+  .booking-grid>[class*=col-]{padding-inline:0!important}
+  .booking-page-single .booking-vehicle-title{display:block!important}
+  .booking-page-single .booking-vehicle-title>strong{display:block;margin-top:6px}
+  .booking-page-single .booking-totals,.booking-view-finance,.booking-view-mini{grid-template-columns:1fr!important}
+  .booking-section-title{align-items:flex-start!important}
+  .booking-view-toolbar{align-items:flex-start;flex-direction:column}
+  .customer-identity{align-items:flex-start!important}
+  .customer-identity-avatar{width:42px!important;height:42px!important;flex-basis:42px!important}
+  .public-page-hero,.public-content{padding-inline:15px!important}
+}
+
+@media(max-height:560px) and (orientation:landscape) and (max-width:991.98px){
+  .site-nav{position:relative!important}
+  .hero{padding:32px 0 42px!important}
+  .hero .row{row-gap:18px}
+  .hero-logo-stage{width:min(180px,34vw)!important}
+  .car-modal{align-items:flex-start!important;overflow-y:auto!important}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .guest-fleet-track,.guest-fleet-card,.car-card,.why-feature{transition:none!important;animation:none!important}
+}

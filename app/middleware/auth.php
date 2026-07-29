@@ -16,6 +16,7 @@ if($adminAuth['role_name']!=='super_admin'){
  elseif($module==='bookings')$required=$file==='status.php'?'bookings.approve':(in_array($file,['index.php','view.php','print-contract.php'],true)?'bookings.view':'bookings.update');
  elseif($module==='customers')$required=$file==='document_action.php'?'customers.verify':'customers.view';
  elseif($module==='payments')$required=$file==='action.php'?'payments.manage':'payments.view';
+ elseif($module==='payment-methods')$required='payments.view';
  elseif($module==='maintenance')$required='maintenance.manage';
  elseif($module==='reports')$required='reports.view';
  elseif(in_array($module,['branches','brands','categories','models','features','extras'],true))$required=in_array($file,['create.php'],true)?'cars.create':(in_array($file,['edit.php','status.php'],true)?'cars.update':($file==='delete.php'?'cars.delete':'cars.view'));

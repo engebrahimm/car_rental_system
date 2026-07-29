@@ -8,6 +8,10 @@ $rtl=$lang==='ar';$id=filter_input(INPUT_GET,'id',FILTER_VALIDATE_INT);
 $stmt=$pdo->prepare("SELECT b.*,cb.name_ar brand_ar,cb.name_en brand_en,cm.name_ar model_ar,cm.name_en model_en,
  pb.name_ar pickup_ar,pb.name_en pickup_en,rb.name_ar return_ar,rb.name_en return_en,
  u.first_name,u.last_name,u.email user_email,u.phone user_phone,
+ (SELECT id FROM reviews r WHERE r.booking_id=b.id LIMIT 1) review_id,
+ (SELECT p.id FROM payments p WHERE p.booking_id=b.id AND p.payment_type='rental' ORDER BY p.id DESC LIMIT 1) payment_id,
+ (SELECT p.status FROM payments p WHERE p.booking_id=b.id AND p.payment_type='rental' ORDER BY p.id DESC LIMIT 1) payment_status,
+ (SELECT p.notes FROM payments p WHERE p.booking_id=b.id AND p.payment_type='rental' ORDER BY p.id DESC LIMIT 1) payment_notes,
  (SELECT image_path FROM car_images ci WHERE ci.car_id=c.id ORDER BY ci.is_primary DESC,ci.sort_order,ci.id LIMIT 1) image_path
  FROM bookings b JOIN customer_profiles cp ON cp.id=b.customer_id JOIN users u ON u.id=cp.user_id JOIN cars c ON c.id=b.car_id
  JOIN car_models cm ON cm.id=c.model_id JOIN car_brands cb ON cb.id=cm.brand_id
@@ -34,6 +38,30 @@ require dirname(__DIR__).'/includes/site_header.php';
             <?php if($bookingExtras):?><div class="booking-view-extras"><span><?=$rtl?'الخدمات الإضافية':'Optional extras'?></span><div><?php foreach($bookingExtras as $extra):?><small>✓ <?=e($rtl?$extra['name_ar']:$extra['name_en'])?> × <?=(int)$extra['quantity']?></small><?php endforeach;?></div></div><?php endif;?>
             <?php if($booking['customer_notes']):?><div class="booking-view-note"><span><?=$rtl?'ملاحظتك':'Your note'?></span><p><?=nl2br(e($booking['customer_notes']))?></p></div><?php endif;?>
         </div></div>
-    <footer class="booking-view-actions"><p><?php if(isset($_GET['payment'])&&$_GET['payment']==='sent'):?><?=$rtl?'تم إرسال بيانات الدفع وهي قيد المراجعة.':'Payment details were submitted for review.'?><?php elseif($booking['status']==='pending'):?><?=$rtl?'سيتم إشعارك فور مراجعة الطلب.':'You will be notified as soon as the request is reviewed.'?><?php else:?><?=$rtl?'تابع حالة الحجز من صفحة حجوزاتي.':'Track this booking from My bookings.'?><?php endif;?></p><?php if(in_array($booking['status'],['confirmed','ready_for_pickup'],true)):?><a class="btn btn-primary" href="payment.php?booking_id=<?=(int)$booking['id']?>"><?=$rtl?'إرسال بيانات الدفع':'Submit payment details'?></a><?php endif;?></footer>
+    <footer class="booking-view-actions">
+        <p>
+            <?php if ($booking['payment_status'] === 'paid'): ?>
+                <?=$rtl?'تم اعتماد الدفعة وربطها بهذا الحجز.':'The payment was approved and linked to this booking.'?>
+            <?php elseif ($booking['payment_status'] === 'pending' || (isset($_GET['payment']) && $_GET['payment'] === 'sent')): ?>
+                <?=$rtl?'تم استلام سند التحويل وهو الآن قيد المراجعة.':'The transfer receipt was received and is under review.'?>
+            <?php elseif ($booking['payment_status'] === 'failed'): ?>
+                <?=$rtl?'تعذر اعتماد السند السابق، يمكنك إرسال سند جديد.':'The previous receipt was rejected; you can submit a new one.'?>
+                <?php if ($booking['payment_notes']): ?><small><?=e($booking['payment_notes'])?></small><?php endif; ?>
+            <?php elseif ($booking['status'] === 'pending'): ?>
+                <?=$rtl?'طلب الحجز قيد المراجعة، ويمكنك الآن إرسال سند الدفع.':'Your booking is under review and you can submit payment now.'?>
+            <?php else: ?>
+                <?=$rtl?'تابع حالة الحجز والدفع من صفحة حجوزاتي.':'Track booking and payment status from My bookings.'?>
+            <?php endif; ?>
+        </p>
+        <?php if (in_array($booking['status'], ['pending','under_review','confirmed','ready_for_pickup'], true)): ?>
+            <a class="btn <?=$booking['payment_status']==='paid'?'btn-outline-success':'btn-primary'?>" href="payment.php?booking_id=<?=(int)$booking['id']?>">
+                <?php if ($booking['payment_status'] === 'paid'): ?><?=$rtl?'عرض حالة الدفع':'View payment status'?>
+                <?php elseif ($booking['payment_status'] === 'pending'): ?><?=$rtl?'متابعة مراجعة الدفع':'Track payment review'?>
+                <?php elseif ($booking['payment_status'] === 'failed'): ?><?=$rtl?'إرسال سند جديد':'Submit a new receipt'?>
+                <?php else: ?><?=$rtl?'دفع الحجز':'Pay booking'?><?php endif; ?>
+            </a>
+        <?php endif; ?>
+    </footer>
+<?php if($booking['status']==='completed' && empty($booking['review_id'])):?><div class="booking-review-cta"><a class="btn btn-primary" href="review-create.php?booking_id=<?=(int)$booking['id']?>"><?=$rtl?'قيّم السيارة الآن':'Review this car'?></a></div><?php endif;?>
 </article></div></section>
 <?php require dirname(__DIR__).'/includes/site_footer.php';?>

@@ -1,0 +1,7 @@
+/config/mail.local.php
+/.env
+
+
+/storage/private/customer_documents/
+/storage/private/receipts/
+/tmp/

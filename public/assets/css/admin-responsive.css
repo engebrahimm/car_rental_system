@@ -1,0 +1,102 @@
+/* MASARCOM admin responsive layer */
+html,body,.admin-shell,.main{max-width:100%;overflow-x:hidden}
+.main,.content,.content>*,.topbar,.topbar-context,.topbar-user,.card,.card-body,.row,.row>*{min-width:0}
+.content img{max-width:100%;height:auto}
+.form-control,.form-select,textarea{max-width:100%}
+.table-responsive{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-inline:contain;scrollbar-width:thin}
+
+@media(max-width:1199.98px){
+  .content{padding:22px!important}
+  .saas-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+
+@media(max-width:991.98px){
+  .sidebar{right:0!important;left:auto!important;width:min(86vw,300px)!important;max-width:300px!important;transform:translateX(105%)!important}
+  .sidebar.open{transform:translateX(0)!important}
+  .main{width:100%!important;margin:0!important}
+  .topbar{width:100%;padding:10px 14px!important}
+  .topbar-context{flex:1 1 auto;overflow:hidden}
+  .topbar-title{min-width:0}
+  .topbar-title h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .topbar-user{flex:0 0 auto}
+  .content{width:100%;padding:17px 14px 26px!important}
+  .card{max-width:100%}
+  .table{min-width:680px!important}
+  .table th,.table td{white-space:nowrap}
+  .car-view-layout{grid-template-columns:1fr!important}
+  .car-view-gallery{max-width:720px;margin-inline:auto}
+}
+
+@media(max-width:767.98px){
+  .topbar{min-height:62px!important;gap:8px}
+  .topbar-title>span{display:none!important}
+  .topbar-title h1{font-size:1rem!important}
+  .topbar-back{width:38px!important;min-width:38px!important;height:38px!important;padding:0!important;justify-content:center}
+  .topbar-back span{display:none!important}
+  .topbar-icon-button,.admin-avatar,.logout-button{width:38px!important;height:38px!important;min-width:38px!important}
+  .content{padding:13px 10px 22px!important}
+  .card{border-radius:15px!important}
+  .card-body{padding:14px!important}
+  .content .d-flex.justify-content-between{align-items:flex-start!important;flex-wrap:wrap!important}
+  .content .d-flex.justify-content-between>.btn,.content .d-flex.justify-content-between>a.btn{flex:1 1 150px}
+  .content form.row{--bs-gutter-y:.55rem}
+  .content form.row>[class*=col-]{width:100%}
+  .content form.row .d-flex .btn{min-height:42px}
+  .table{min-width:640px!important}
+  .table thead th,.table tbody td{padding:10px!important;font-size:.75rem!important}
+  .saas-dashboard-head{gap:12px}
+  .saas-dashboard-head h1{font-size:1.35rem!important}
+  .saas-stat-grid{gap:10px!important}
+  .saas-stat-card{min-height:132px!important;padding:14px!important}
+  .saas-stat-top{gap:8px!important}
+  .saas-stat-value{font-size:1.45rem!important}
+  .saas-stat-icon{width:40px!important;height:40px!important;flex-basis:40px!important}
+  .saas-panel-head{padding:14px!important}
+  .car-view-shell{padding:14px!important}
+  .car-view-head{align-items:flex-start!important;flex-direction:column!important}
+  .car-view-actions{width:100%;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .car-view-actions .btn{width:100%}
+  .car-spec-grid{grid-template-columns:1fr!important}
+  .car-price-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+
+@media(max-width:575.98px){
+  .topbar{padding-inline:9px!important}
+  .topbar-user{gap:5px!important}
+  .admin-profile,.topbar-divider{display:none!important}
+  .logout-button span{display:none!important}
+  .content{padding:10px 7px 18px!important}
+  .card-body{padding:12px!important}
+  .btn{white-space:normal}
+  .saas-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .saas-stat-card{min-height:126px!important;padding:12px!important;border-radius:14px!important}
+  .saas-stat-label{font-size:.7rem!important}
+  .saas-stat-value{font-size:1.25rem!important;overflow-wrap:anywhere}
+  .saas-stat-icon{width:36px!important;height:36px!important;flex-basis:36px!important;border-radius:11px!important}
+  .saas-stat-meta{font-size:.63rem!important}
+  .table{min-width:600px!important}
+  .alert{font-size:.78rem}
+  .modal-dialog{max-width:calc(100vw - 16px);margin:8px}
+  .car-view-actions{grid-template-columns:1fr!important}
+  .car-view-gallery-main{min-height:220px!important}
+  .car-gallery-thumbs{max-width:100%;overflow-x:auto}
+  .car-price-grid{grid-template-columns:1fr!important}
+  .car-price-grid>div{padding-inline-start:0!important;border-inline-start:0!important;border-top:1px solid var(--saas-line,#e0e9f2)}
+  .car-price-grid>div:first-child{border-top:0}
+}
+
+@media(max-width:380px){
+  .topbar-title{max-width:105px}
+  .saas-stat-grid{grid-template-columns:1fr!important}
+  .saas-stat-card{min-height:116px!important}
+  .content .d-flex.gap-2,.content .d-flex.gap-3{flex-wrap:wrap}
+  .content .d-flex.gap-2>.btn,.content .d-flex.gap-2>form,.content .d-flex.gap-3>.btn{flex:1 1 100%}
+  .sidebar{width:min(92vw,290px)!important}
+}
+
+@media(max-height:600px) and (max-width:991.98px) and (orientation:landscape){
+  .sidebar{max-height:100dvh!important}
+  .admin-brand{padding-block:3px 10px!important;margin-bottom:7px!important}
+  .admin-brand img{width:40px!important;height:40px!important}
+  .topbar{position:relative!important}
+}

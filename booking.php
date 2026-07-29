@@ -203,7 +203,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $pdo->commit();
 
             unset($_SESSION['booking_csrf']);
-            header('Location: customer/booking-view.php?id=' . $bookingId . '&created=1');
+            header('Location: customer/payment.php?booking_id=' . $bookingId . '&created=1');
             exit;
         } catch (Throwable $exception) {
             if ($pdo->inTransaction()) {
@@ -293,6 +293,21 @@ require __DIR__ . '/includes/site_header.php';
     const taxTotal = document.getElementById('taxPreview');
     const taxRate = <?=json_encode($taxRate, JSON_THROW_ON_ERROR)?>;
     const extraOptions = [...document.querySelectorAll('.extra-option')];
+    document.querySelectorAll('.booking-document-item input[type="file"]').forEach((input, index) => {
+        input.classList.add('booking-file-native');
+        input.id = input.id || `bookingDocument${index + 1}`;
+        const previousLabel = input.previousElementSibling;
+        if (previousLabel) previousLabel.classList.add('booking-document-label');
+        const picker = document.createElement('label');
+        picker.className = 'booking-file-control';
+        picker.htmlFor = input.id;
+        picker.innerHTML = `<span class="booking-file-action"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><?= $rtl ? 'اختر صورة' : 'Choose image' ?></span><small><?= $rtl ? 'لم يتم اختيار صورة' : 'No image selected' ?></small>`;
+        input.insertAdjacentElement('afterend', picker);
+        input.addEventListener('change', () => {
+            picker.querySelector('small').textContent = input.files?.[0]?.name || <?=json_encode($rtl ? 'لم يتم اختيار صورة' : 'No image selected', JSON_UNESCAPED_UNICODE)?>;
+            picker.classList.toggle('has-file', Boolean(input.files?.length));
+        });
+    });
     const now = new Date(); now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
     pickup.min = now.toISOString().slice(0, 16);
     function calculate() {

@@ -1,0 +1,26 @@
+.car-rating-summary{display:inline-flex;align-items:center;gap:7px;direction:ltr;color:var(--page-muted,#71849a);font-family:Manrope,"IBM Plex Sans Arabic",sans-serif;font-size:.7rem;line-height:1;white-space:nowrap}
+.car-rating-stars{--rating:0;position:relative;display:inline-block;color:#d9e3ec;font-size:.94rem;letter-spacing:.08em;line-height:1}
+.car-rating-stars::before{position:absolute;inset:0 auto 0 0;width:calc(var(--rating) / 5 * 100%);overflow:hidden;color:#f6b51f;content:"★★★★★";white-space:nowrap}
+.car-rating-score{color:var(--page-text,#10213a);font-weight:800}
+.car-rating-count{color:var(--page-muted,#71849a)}
+.guest-fleet-rating{display:flex;margin:-4px 0 12px}
+.car-card-rating{display:flex;margin:-6px 0 13px}
+.car-detail-rating{display:flex;margin:8px 0 2px}
+.car-quick-rating{display:flex;margin-top:7px}
+.car-public-reviews{margin-top:24px;padding-top:22px;border-top:1px solid var(--page-border,#e3ebf4)}
+.car-public-reviews-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:14px}
+.car-public-reviews-head h2{margin:0;color:var(--page-text,#10213a);font-size:1.05rem;font-weight:800}
+.car-public-reviews-head p{margin:3px 0 0;color:var(--page-muted,#71849a);font-size:.7rem}
+.car-public-review-list{display:grid;gap:9px}
+.car-public-review{padding:12px 13px;border:1px solid var(--page-border,#e3ebf4);border-radius:13px;background:var(--page-surface-2,#f6f9fc)}
+.car-public-review-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.car-public-review-customer{display:flex;align-items:center;gap:8px;color:var(--page-text,#10213a);font-size:.72rem;font-weight:750}
+.car-public-review-avatar{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:#e0f0ff;color:#087df1;font-weight:800}
+.car-public-review-stars{direction:ltr;color:#f6b51f;font-size:.76rem;letter-spacing:.07em}
+.car-public-review p{margin:8px 0 0;color:var(--page-text,#10213a);font-size:.7rem;line-height:1.75}
+.car-public-review time{display:block;margin-top:6px;color:var(--page-muted,#71849a);font-size:.58rem}
+.booking-review-cta{display:flex;justify-content:flex-end;padding:0 21px 14px;background:var(--page-surface-2)}
+.booking-review-cta .btn{display:inline-flex;align-items:center;gap:7px}
+.booking-review-cta .btn::before{content:"★";color:#ffd66b;font-size:1rem}
+html[data-theme=dark] .car-rating-stars{color:#334b63}html[data-theme=dark] .car-public-review-avatar{background:#123b60;color:#78bdff}
+@media(max-width:767.98px){.car-public-reviews-head{align-items:flex-start;flex-direction:column}.booking-review-cta{padding-inline:15px}.booking-review-cta .btn{width:100%;justify-content:center}}

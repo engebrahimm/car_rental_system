@@ -1,0 +1,128 @@
+.manual-payment-page{min-height:calc(100dvh - var(--site-nav-height,88px));padding:34px 0 48px;background:radial-gradient(circle at 88% 12%,rgba(19,132,246,.11),transparent 28%),var(--page-bg,#f5f8fc);color:var(--ink,#102344)}
+.payment-toolbar,.payment-page-head,.payment-step,.payment-status-panel,.payment-alert{max-width:1120px;margin-inline:auto}
+.payment-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+.payment-back-link{display:inline-flex;align-items:center;gap:9px;color:#0c72da;text-decoration:none;font-weight:700}
+.payment-back-link svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+[dir=rtl] .payment-back-link svg{transform:scaleX(-1)}
+.payment-booking-number{direction:ltr;color:#71819a;font-size:.82rem;font-weight:800;letter-spacing:.08em}
+.payment-page-head{display:flex;align-items:center;justify-content:space-between;gap:34px;padding:29px 32px;border:1px solid #dce7f3;border-radius:24px;background:linear-gradient(135deg,#fff 35%,#edf7ff);box-shadow:0 18px 50px rgba(15,49,91,.08);margin-bottom:18px}
+.payment-page-head>div:first-child{max-width:660px}
+.payment-eyebrow{display:inline-flex;color:#087aea;font-size:.76rem;font-weight:800;margin-bottom:8px}
+.payment-page-head h1{font-size:clamp(1.55rem,3vw,2.3rem);font-weight:900;letter-spacing:-.035em;margin:0 0 8px}
+.payment-page-head p{color:#6d7c92;line-height:1.8;margin:0}
+.payment-total-card{min-width:235px;padding:19px 21px;border-radius:18px;background:#082e61;color:#fff;display:flex;flex-direction:column;gap:5px}
+.payment-total-card>span,.payment-total-card>small{color:#bcd7f5;font-size:.74rem}
+.payment-total-card strong{font-size:1.8rem;line-height:1.1}
+.payment-total-card strong small{font-size:.72rem}
+.payment-form{max-width:1120px;margin:0 auto;display:grid;gap:14px}
+.payment-step{padding:23px 26px;border:1px solid #dce7f3;border-radius:21px;background:var(--surface,#fff);box-shadow:0 12px 35px rgba(15,49,91,.055)}
+.payment-step-title{display:flex;align-items:flex-start;gap:13px;margin-bottom:18px}
+.payment-step-title>span{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:11px;background:#e7f3ff;color:#087aea;font-size:.7rem;font-weight:900}
+.payment-step-title h2{font-size:1.05rem;font-weight:900;margin:1px 0 3px}
+.payment-step-title p{font-size:.77rem;color:#7c899c;margin:0}
+.wallet-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.wallet-option{position:relative;min-width:0;min-height:106px;padding:13px;border:1.5px solid #dce6f1;border-radius:17px;background:#fbfdff;cursor:pointer;display:flex;align-items:center;gap:12px;transition:border-color .2s,transform .2s,box-shadow .2s,background .2s}
+.wallet-option:hover{transform:translateY(-2px);border-color:#9dc9f7;box-shadow:0 10px 24px rgba(15,111,216,.09)}
+.wallet-option.is-selected{border-color:#1283f3;background:#f0f8ff;box-shadow:0 0 0 3px rgba(18,131,243,.1)}
+.wallet-option input{position:absolute;opacity:0;pointer-events:none}
+.wallet-logo{width:67px;height:67px;flex:0 0 67px;display:grid;place-items:center;border-radius:14px;background:#fff;overflow:hidden;border:1px solid #edf1f5}
+.wallet-logo img{width:100%;height:100%;object-fit:contain;padding:5px}
+.wallet-logo>span{font-size:1.3rem;font-weight:900;color:#087aea}
+.wallet-option>strong{overflow:hidden;text-overflow:ellipsis;font-size:.95rem}
+.wallet-check{position:absolute;inset-inline-end:9px;top:9px;width:21px;height:21px;display:grid;place-items:center;border-radius:50%;background:#fff;border:1px solid #d5e2ef;color:transparent}
+.wallet-check svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.4}
+.wallet-option.is-selected .wallet-check{background:#1283f3;border-color:#1283f3;color:#fff}
+.wallet-details{display:none;grid-template-columns:1.1fr 1fr 1.55fr;align-items:center;gap:0;border:1px solid #cfe1f3;border-radius:17px;background:linear-gradient(120deg,#f7fbff,#eef7ff);overflow:hidden}
+.wallet-details.is-visible{display:grid}
+.wallet-details>div{min-width:0;padding:16px 19px;border-inline-start:1px solid #d7e6f4}
+.wallet-details>div:first-child{border-inline-start:0}
+.wallet-details small{display:block;color:#77869a;font-size:.68rem;margin-bottom:4px}
+.wallet-details strong{display:block;font-size:.92rem;overflow-wrap:anywhere}
+.wallet-details-brand{display:flex;align-items:center;gap:12px}
+.wallet-details-brand img{width:52px;height:52px;object-fit:contain;border-radius:11px;background:#fff;padding:3px;border:1px solid #e0e9f2}
+.wallet-account-number{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wallet-account-number strong{font-size:1.15rem;letter-spacing:.07em}
+.copy-account-button{min-width:88px;height:40px;border:1px solid #9dc7ef;border-radius:11px;background:#fff;color:#086dcc;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:.74rem;font-weight:800}
+.copy-account-button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
+.copy-account-button.is-copied{background:#e7f8f1;border-color:#8bd3b6;color:#087a50}
+.wallet-details>p{grid-column:1/-1;margin:0;padding:9px 19px 12px;border-top:1px solid #d7e6f4;color:#60748d;font-size:.73rem}
+.payment-upload-row{display:grid;grid-template-columns:1.6fr 1fr;gap:13px}
+.receipt-upload{position:relative;min-width:0;min-height:82px;padding:14px 16px;border:1.5px dashed #9fc8ef;border-radius:15px;background:#f8fcff;display:flex;align-items:center;gap:12px;cursor:pointer}
+.receipt-upload:hover{background:#f0f8ff;border-color:#087aea}
+.receipt-upload input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.receipt-upload-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;background:#e2f1ff;color:#087aea}
+.receipt-upload-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.receipt-upload>span:nth-of-type(2){min-width:0;display:flex;flex-direction:column}
+.receipt-upload strong{font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.receipt-upload small{font-size:.64rem;color:#8090a5;margin-top:3px}
+.receipt-browse{margin-inline-start:auto;padding:8px 12px;border-radius:9px;background:#fff;color:#087aea;font-size:.71rem;font-weight:800;box-shadow:0 4px 12px rgba(15,83,150,.08)}
+.transaction-field{display:flex;flex-direction:column;gap:7px}
+.transaction-field label{font-size:.76rem;font-weight:800}
+.transaction-field label small{color:#8996a8;font-weight:500}
+.transaction-field input{height:52px;border:1px solid #d4e1ee;border-radius:13px;background:#fbfdff;padding:0 15px;color:inherit;outline:0}
+.transaction-field input:focus{border-color:#1283f3;box-shadow:0 0 0 3px rgba(18,131,243,.1)}
+.payment-submit-row{max-width:1120px;width:100%;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 22px;border-radius:18px;background:#082e61;color:#fff}
+.payment-submit-row>div{display:flex;flex-direction:column}
+.payment-submit-row>div span{font-size:.68rem;color:#b8d3ef}
+.payment-submit-row>div strong{font-size:1.2rem}
+.payment-submit-row button{min-width:255px;height:50px;border:0;border-radius:13px;background:#1283f3;color:#fff;font-weight:900;display:inline-flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 10px 22px rgba(18,131,243,.23)}
+.payment-submit-row button:hover{background:#0876df}
+.payment-submit-row button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2}
+[dir=rtl] .payment-submit-row button svg{transform:scaleX(-1)}
+.payment-alert{padding:14px 18px;border-radius:14px;margin-bottom:14px;display:flex;gap:8px;flex-wrap:wrap;font-size:.82rem}
+.payment-alert-danger{background:#fff0f2;border:1px solid #ffd1d9;color:#a6253d}
+.payment-alert-warning{background:#fff7e7;border:1px solid #ffe2aa;color:#8a5a00}
+.payment-status-panel{display:flex;align-items:center;gap:18px;padding:28px;border-radius:22px;border:1px solid #cfe3f6;background:#fff;box-shadow:0 15px 40px rgba(15,49,91,.07)}
+.payment-status-icon{width:56px;height:56px;flex:0 0 56px;display:grid;place-items:center;border-radius:17px}
+.payment-status-icon svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2}
+.payment-status-panel.is-pending .payment-status-icon{background:#fff3d6;color:#9a6700}
+.payment-status-panel.is-paid .payment-status-icon{background:#dcf8ed;color:#087a50}
+.payment-status-panel h2{font-size:1.25rem;font-weight:900;margin:0 0 5px}
+.payment-status-panel p{color:#6e7d92;margin:0 0 7px}
+.payment-status-panel div>span{color:#8b98aa;font-size:.72rem}
+.booking-payment-state{display:inline-flex;align-items:center;margin:0 0 12px;padding:6px 10px;border-radius:999px;font-size:.68rem;font-weight:900}
+.booking-payment-state.state-unpaid{background:#e8f3ff;color:#0873d2}
+.booking-payment-state.state-pending{background:#fff3d6;color:#8a5c00}
+.booking-payment-state.state-paid{background:#def8ed;color:#087b54}
+.booking-payment-state.state-failed{background:#ffe8ec;color:#b22943}
+.booking-view-actions p small{display:block;margin-top:4px;color:#b22943}
+
+[data-theme=dark] .manual-payment-page{--page-bg:#07172a;--surface:#0d223a;--ink:#eaf3ff}
+[data-theme=dark] .payment-page-head,[data-theme=dark] .payment-step,[data-theme=dark] .payment-status-panel{background:#0d223a;border-color:#24415f}
+[data-theme=dark] .payment-page-head{background:linear-gradient(135deg,#0d223a,#102f4e)}
+[data-theme=dark] .wallet-option,[data-theme=dark] .transaction-field input{background:#102841;border-color:#2b4966;color:#eaf3ff}
+[data-theme=dark] .wallet-option.is-selected{background:#0e3153;border-color:#2796ff}
+[data-theme=dark] .wallet-details{background:#102841;border-color:#2b4966}
+[data-theme=dark] .wallet-details>div,[data-theme=dark] .wallet-details>p{border-color:#2b4966}
+[data-theme=dark] .receipt-upload{background:#102841;border-color:#3d6489}
+
+@media(max-width:991.98px){
+  .wallet-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wallet-details{grid-template-columns:1fr 1fr}
+  .wallet-account-number{grid-column:1/-1;border-top:1px solid #d7e6f4}
+  .payment-upload-row{grid-template-columns:1fr}
+}
+@media(max-width:767.98px){
+  .manual-payment-page{padding:20px 0 32px}
+  .payment-toolbar{margin-bottom:14px}
+  .payment-page-head{align-items:stretch;flex-direction:column;padding:20px;border-radius:18px}
+  .payment-total-card{min-width:0}
+  .payment-step{padding:18px;border-radius:17px}
+  .payment-submit-row{align-items:stretch;flex-direction:column}
+  .payment-submit-row button{width:100%;min-width:0}
+}
+@media(max-width:575.98px){
+  .payment-toolbar{align-items:flex-start;flex-direction:column}
+  .payment-page-head h1{font-size:1.48rem}
+  .wallet-grid{grid-template-columns:1fr 1fr;gap:9px}
+  .wallet-option{min-height:92px;padding:9px;gap:8px;flex-direction:column;justify-content:center;text-align:center}
+  .wallet-logo{width:48px;height:48px;flex-basis:48px}
+  .wallet-option>strong{font-size:.78rem}
+  .wallet-details{grid-template-columns:1fr}
+  .wallet-details>div{border-inline-start:0;border-top:1px solid #d7e6f4}
+  .wallet-details>div:first-child{border-top:0}
+  .wallet-account-number{grid-column:auto}
+  .receipt-upload{align-items:flex-start;flex-wrap:wrap}
+  .receipt-browse{width:100%;text-align:center}
+  .payment-status-panel{align-items:flex-start;padding:20px}
+}

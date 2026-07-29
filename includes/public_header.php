@@ -15,14 +15,17 @@ $compactCustomerInitial=function_exists('mb_substr')?mb_substr($compactCustomerF
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title><?=e($pageTitle)?> | <?=e(t('site'))?></title>
+    <?php require dirname(__DIR__) . '/includes/favicon.php'; ?>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap<?= $lang==='ar'?'.rtl':'' ?>.min.css" rel="stylesheet">
     <link href="/car_rental_system/public/assets/css/site.css?v=3" rel="stylesheet">
     <script>document.documentElement.dataset.theme=localStorage.getItem('masarcom-theme')||'light';</script>
-    <link href="/car_rental_system/public/assets/css/booking.css" rel="stylesheet">
+    <link href="/car_rental_system/public/assets/css/booking.css?v=6" rel="stylesheet">
     <link href="/car_rental_system/public/assets/css/theme-pages.css?v=2" rel="stylesheet">
     <link href="/car_rental_system/public/assets/css/account-menu.css?v=2" rel="stylesheet">
     <link href="/car_rental_system/public/assets/css/customer.css?v=2" rel="stylesheet">
+    <link href="/car_rental_system/public/assets/css/car-ratings.css?v=1" rel="stylesheet">
     <script defer src="/car_rental_system/public/assets/js/theme.js"></script>
+    <script defer src="/car_rental_system/public/assets/js/car-ratings.js?v=3"></script>
 </head>
 <body>
 <nav class="site-nav compact-account-nav navbar">

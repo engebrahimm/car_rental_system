@@ -22,18 +22,23 @@ $myBookingsActive = str_contains($currentPublicPath, '/customer/bookings.php') |
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title><?= e($siteTitle) ?> | <?= e($siteName) ?></title>
+    <?php require dirname(__DIR__) . '/includes/favicon.php'; ?>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap<?= $rtl ? '.rtl' : '' ?>.min.css" rel="stylesheet">
     <link href="/car_rental_system/public/assets/css/site.css?v=5" rel="stylesheet">
     <script>document.documentElement.dataset.theme=localStorage.getItem('masarcom-theme')||'light';</script>
-    <link href="/car_rental_system/public/assets/css/booking.css?v=5" rel="stylesheet">
+    <link href="/car_rental_system/public/assets/css/booking.css?v=6" rel="stylesheet">
     <link href="/car_rental_system/public/assets/css/theme-pages.css?v=4" rel="stylesheet">
     <link href="/car_rental_system/public/assets/css/account-menu.css?v=3" rel="stylesheet">
     <link href="/car_rental_system/public/assets/css/car-quick-view.css?v=3" rel="stylesheet">
-    <link href="/car_rental_system/public/assets/css/publish-pages.css?v=1" rel="stylesheet">
+    <link href="/car_rental_system/public/assets/css/publish-pages.css?v=2" rel="stylesheet">
     <link href="/car_rental_system/public/assets/css/customer.css?v=2" rel="stylesheet">
-    <?php if (!empty($guestFleetShowcase)): ?><link href="/car_rental_system/public/assets/css/guest-fleet.css?v=2" rel="stylesheet"><?php endif; ?>
+    <link href="/car_rental_system/public/assets/css/payments.css?v=1" rel="stylesheet">
+    <link href="/car_rental_system/public/assets/css/car-ratings.css?v=1" rel="stylesheet">
+    <?php if (!empty($guestFleetShowcase)): ?><link href="/car_rental_system/public/assets/css/guest-fleet.css?v=4" rel="stylesheet"><?php endif; ?>
+    <link href="/car_rental_system/public/assets/css/responsive.css?v=1" rel="stylesheet">
     <script defer src="/car_rental_system/public/assets/js/theme.js"></script>
     <script defer src="/car_rental_system/public/assets/js/car-quick-view.js?v=2"></script>
+    <script defer src="/car_rental_system/public/assets/js/car-ratings.js?v=3"></script>
 </head>
 <body>
 <nav class="site-nav navbar navbar-expand-lg"><div class="container">

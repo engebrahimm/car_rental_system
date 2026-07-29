@@ -26,10 +26,13 @@ if(!function_exists('h')){function h(string $value):string{return htmlspecialcha
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title><?=h($pageTitle)?> | مساركم</title>
+<?php require dirname(__DIR__, 2) . '/includes/favicon.php'; ?>
 <script>document.documentElement.dataset.adminTheme=localStorage.getItem('masarcom-admin-theme')||'light';</script>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
 <link href="/car_rental_system/public/assets/css/admin.css" rel="stylesheet">
-<link href="/car_rental_system/public/assets/css/admin-saas.css?v=9" rel="stylesheet">
+<link href="/car_rental_system/public/assets/css/admin-saas.css?v=15" rel="stylesheet">
+<link href="/car_rental_system/public/assets/css/admin-payments.css?v=1" rel="stylesheet">
+<link href="/car_rental_system/public/assets/css/admin-responsive.css?v=2" rel="stylesheet">
 </head>
 <body class="admin-section-<?=h($currentSection)?> admin-page-<?=h(pathinfo($currentFile,PATHINFO_FILENAME))?>">
 <div class="admin-shell">

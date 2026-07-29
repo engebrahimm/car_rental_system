@@ -414,6 +414,11 @@ CREATE TABLE `payment_methods` (
   `name_ar` varchar(100) NOT NULL,
   `name_en` varchar(100) NOT NULL,
   `code` varchar(50) NOT NULL,
+  `logo_path` varchar(255) DEFAULT NULL,
+  `account_holder` varchar(150) DEFAULT NULL,
+  `account_number` varchar(100) DEFAULT NULL,
+  `is_manual_wallet` tinyint(1) NOT NULL DEFAULT 0,
+  `sort_order` smallint(5) unsigned NOT NULL DEFAULT 0,
   `instructions_ar` text DEFAULT NULL,
   `instructions_en` text DEFAULT NULL,
   `status` tinyint(1) DEFAULT 1,
@@ -547,6 +552,19 @@ CREATE TABLE `users` (
   KEY `fk_users_role` (`role_id`),
   CONSTRAINT `fk_users_role` FOREIGN KEY (`role_id`) REFERENCES `roles` (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE `email_verification_tokens` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `user_id` bigint(20) unsigned NOT NULL,
+  `token_hash` char(64) NOT NULL,
+  `expires_at` datetime NOT NULL,
+  `used_at` datetime DEFAULT NULL,
+  `created_at` datetime NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_email_verification_token_hash` (`token_hash`),
+  KEY `idx_email_verification_user` (`user_id`,`used_at`,`created_at`),
+  CONSTRAINT `fk_email_verification_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;

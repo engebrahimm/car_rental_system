@@ -3,3 +3,4 @@
 html[data-theme=dark] .faq-item summary span{background:#14334f}html[data-theme=dark] .public-page-cta .btn{background:#edf7ff!important}
 @media(max-width:991.98px){.branches-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:767.98px){.public-page{padding:20px 0 50px}.public-page-hero,.public-content{padding:22px 19px;border-radius:20px}.public-page-cta,.care-notice{align-items:stretch;flex-direction:column}.public-page-cta .btn,.care-notice .btn{width:100%}.branches-grid,.care-stats,.care-process{grid-template-columns:1fr}.public-branch-card{padding:20px}}
 @media(max-width:991.98px){.contact-layout{grid-template-columns:1fr}}@media(max-width:767.98px){.contact-panel,.contact-form-card{padding:20px}}
+.public-branch-info div:last-child{padding-bottom:0;border-bottom:0}.public-branch-card .public-branch-info{margin-bottom:0}
