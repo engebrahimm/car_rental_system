@@ -1,4 +1,5 @@
 /config/mail.local.php
+/config/database.local.php
 /.env
 
 
